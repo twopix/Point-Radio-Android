@@ -51,7 +51,6 @@ class RadioPlaybackService : MediaSessionService() {
             ): AudioSink {
                 return DefaultAudioSink.Builder(context)
                     .setEnableFloatOutput(enableFloatOutput)
-                    .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
                     .setAudioProcessors(arrayOf(TeeAudioProcessor(VuAudioMeterSink)))
                     .build()
             }

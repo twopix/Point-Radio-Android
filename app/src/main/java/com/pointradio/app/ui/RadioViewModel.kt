@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.net.Uri
 import android.os.Bundle
 import androidx.annotation.OptIn
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.media3.common.MediaItem
@@ -15,7 +16,6 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionToken
-import com.google.common.util.concurrent.MoreExecutors
 import com.pointradio.app.data.MetadataClient
 import com.pointradio.app.model.NowPlayingData
 import com.pointradio.app.model.RadioStationsRepository
@@ -111,7 +111,7 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
             } catch (_: Exception) {
                 // Controller connection retry handled on next user action
             }
-        }, MoreExecutors.directExecutor())
+        }, ContextCompat.getMainExecutor(context))
     }
 
     private fun syncControllerState() {
